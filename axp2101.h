@@ -1,6 +1,10 @@
 #ifndef AXP2101_H
 #define AXP2101_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 
@@ -162,6 +166,18 @@ typedef enum {
     AXP2101_IRQ_SAFETY_TIMER_EXPIRED     = (0x42 << 8) | BIT1,
     AXP2101_IRQ_BATT_OVERVOLTAGE         = (0x42 << 8) | BIT0
 } axp2101_irq_t;
+
+// Vsys voltage for PWROFF threshold setting
+typedef enum {
+    AXP2101_VSYS_PWROFF_2V60 = 0x00,
+    AXP2101_VSYS_PWROFF_2V70 = 0x01,
+    AXP2101_VSYS_PWROFF_2V80 = 0x02,
+    AXP2101_VSYS_PWROFF_2V90 = 0x03,
+    AXP2101_VSYS_PWROFF_3V00 = 0x04,
+    AXP2101_VSYS_PWROFF_3V10 = 0x05,
+    AXP2101_VSYS_PWROFF_3V20 = 0x06,
+    AXP2101_VSYS_PWROFF_3V30 = 0x07
+} axp2101_vsys_pwroff_t;
 
 /**
  * @brief Checks if the connected AXP2101 chip has a valid chip ID
@@ -335,5 +351,9 @@ void axp2101_print_irq_status_1(uint8_t status);
  * @param status Raw status byte read from IRQ Status 2 register
  */
 void axp2101_print_irq_status_2(uint8_t status);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
